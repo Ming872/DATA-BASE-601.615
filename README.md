@@ -49,28 +49,4 @@ This cleans the raw files, loads the database, runs all 32 queries and verifies 
 
 To run only the cleaning step, use `python3 nba_cleaning.py`. It writes to a new `NBA_Cleaned` folder and leaves the database untouched. Both scripts accept `--source PATH` if the CSV files are stored elsewhere.
 
-## Running the dashboard locally
-
-The live version of the dashboard needs PHP with the SQLite extension:
-
-```sh
-php -S 127.0.0.1:8765 -t web
-```
-
-Then visit http://127.0.0.1:8765/index.php. Press Control-C to stop the server.
-
-## Loading into MariaDB (optional)
-
-I used SQLite for the final system, but the same schema and queries also run on MariaDB. To load the cleaned tables into an existing empty database, set the connection details and enter the password when prompted:
-
-```sh
-export NBA_HOST=your_host
-export NBA_USER=your_user
-python3 load_data.py --database your_database
-```
-
-Afterward, `sql/server_advanced.sql` can be run to add a stored procedure and demonstrate a transaction with savepoints. It requires the CREATE ROUTINE privilege.
-
-## Data source
-
-The data comes from Wyatt Walsh's NBA Database on Kaggle: https://www.kaggle.com/datasets/wyattowalsh/basketball. The report acknowledges the software and AI tools I used.
+aggle.com/datasets/wyattowalsh/basketball. The report acknowledges the software and AI tools I used.
